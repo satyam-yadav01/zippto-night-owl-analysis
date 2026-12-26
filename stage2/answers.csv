@@ -1,0 +1,13 @@
+﻿Question,Metric,Answer,DuckDB SQL
+1,"Clean deliveries, 16 weeks","316,981",SELECT count(*) AS delivered FROM orders;
+2,"Net GMV by city, ranked","Bengaluru ₹32,123,771.74 / Mumbai ₹29,164,027.49 / Gurugram ₹17,017,372.66 / Hyderabad ₹16,815,852.52","SELECT city,sum(net_gmv) AS net_inr FROM post GROUP BY city ORDER BY net_inr DESC;"
+3,Night share,16.89%,SELECT 100.0*count(*) FILTER (WHERE hour_band='Night')/count(*) AS pct FROM post;
+4,Gross AOV,Night ₹475.08 / Day ₹575.30,"SELECT hour_band,avg(gmv) AS aov FROM post GROUP BY hour_band ORDER BY hour_band DESC;"
+5,On-time rate,Night 80.31% / Day 66.58%,"SELECT hour_band,100*avg((delivered_minutes<=promised_minutes)::INT) AS pct FROM post GROUP BY hour_band ORDER BY hour_band DESC;"
+6,Contribution per order,Night −₹21.52 / Day ₹97.17,"SELECT hour_band,sum(cm)/sum(qty) AS cm_per_order FROM economics GROUP BY hour_band ORDER BY hour_band DESC;"
+7,Lowest night contribution per order,Hyderabad −₹52.14,"SELECT city,cm/qty AS cm_per_order FROM economics WHERE hour_band='Night' AND qty>0 ORDER BY cm_per_order LIMIT 1;"
+8,Night repeat rate,85.72%,"SELECT 100*avg((k>=2)::INT) AS pct FROM (SELECT customer_id,count(*) AS k FROM night GROUP BY customer_id);"
+9,Refunded GMV / gross GMV,Night 2.72% / Day 1.81%,"SELECT hour_band,100*sum(refund_amount)/sum(gmv) AS pct FROM post GROUP BY hour_band ORDER BY hour_band DESC;"
+10,Extra raw event rows,"3,702",SELECT count(*)-count(DISTINCT order_id) AS extra_rows FROM raw_orders;
+11,Raw UTC rows,"102,224","SELECT count(*) AS utc_rows FROM raw_orders WHERE ends_with(created_at,'Z');"
+12,Night orders per assigned user and lift,Free 0.746706 · Control 0.650129 · Lift +14.8550%,"SELECT f.frequency AS free_delivery,c.frequency AS control,100*(f.frequency/c.frequency-1) AS lift_pct FROM arms f CROSS JOIN arms c WHERE f.experiment_group='free_delivery' AND c.experiment_group='control';"
