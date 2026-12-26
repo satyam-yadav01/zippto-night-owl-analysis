@@ -1,0 +1,27 @@
+﻿# Original datasets
+upload/
+
+# Customer-level processed data
+stage1/data/
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor settings
+.vscode/
+.idea/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Downloaded archives
+*.zip
+
+# Temporary files
+*.log
+Thumbs.db
+.DS_Store
