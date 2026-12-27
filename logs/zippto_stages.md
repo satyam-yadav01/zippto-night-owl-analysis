@@ -11,8 +11,8 @@ Stage 0 completed for all seven supplied data files. Paused for review before cl
 | 2 · Answers (M3) | Complete | Produce 12 answers with executable queries. Flag Q6–7 for cost reconciliation. |
 | 3 · Economics (M2) | Complete | Reconcile city and hour costs with Q6–7 and test refund sensitivity. |
 | 4 · Experiment (M4) | Complete | Verify randomisation, pre-launch balance, user-level effects, confidence intervals and weekly patterns. |
-| 5 · Dashboard (M5) | Built and tested locally | Test filters and drill-down. Reconcile all metrics to the answer table. |
-| 6 · Report, memo and AI review (M6–M7) | Next, paused | Verify figures, one-page CFO memo, and documented AI corrections. |
+| 5 · Dashboard (M5) | Deployed by Satyam | Test filters and drill-down. Reconcile all metrics to the answer table. |
+| 6 · Report, memo and AI review (M6–M7) | Complete | Verify figures, one-page CFO memo, and documented AI corrections. |
 | 7 · Bonus | Deferred | Start only after mandatory work is verified. |
 | 8 · Submission | Pending | Check public repository, report and live dashboard links. |
 
@@ -41,3 +41,23 @@ Saved Zippto_M4.md and Zippto_Stage4.zip. All 42,000 assignments retained. Raw D
 ## Stage 5 · 24 December 2026
 
 Saved Zippto_Dashboard.html and Zippto_Stage5.zip. Six metrics, four filters, city-to-store-to-week drill-down, trend and CSV download passed browser checks in standalone and Streamlit versions. Reconciled 8,154 populated filter combinations and checked Stage 2–4 totals. Public Streamlit URL remains pending in Stage 8. Stop for review before Stage 6.
+
+## Stage 6 · 27 December 2026
+
+Compiled Zippto_Report.pdf with the one-page CFO memo, M1–M7, 12 SQL answers, two deployed dashboard views and AI disclosure. Saved the memo separately. Satyam provided the public GitHub URL and incognito dashboard screenshots. Public PDF upload, final link checks and submission remain pending. Stop before Stage 7.
+
+## Stage 7A · 27 December 2026
+
+Daytime comparison completed. SQL and pandas agreed across all 42,000 customers. Stage 7B forecast awaits review.
+
+## Stage 7B · 27 December 2026
+
+Forecast completed at 14,152 delivered night orders for weeks 17–20. Matched all 56 daily counts. Stage 7C awaits review.
+
+## Stage 7C · 27 December 2026
+
+Built Ollie for the existing Stage 5 component. Tested locally. Public deployment, bonus report integration and final submission checks remain pending.
+
+## Submission review · 27 December 2026
+
+Public snapshot 2ec38d7 contains stages 7A–7C. Satyam confirmed hosted Gemini responses. Updated PDF and README prepared. Public PDF check and submission pending.

@@ -53,3 +53,24 @@ Append a dated entry when a choice changes. Record the prior choice, new evidenc
 - D21 — Precompute aggregate selections without customer identifiers. Repeat rate is recalculated for each scope. Allocate fixed costs before group filtering to preserve Stage 3 and 4 totals.
 - D22 — Default to night since launch. Show gross GMV prominently with net GMV alongside. Keep the experiment comparison on both arms for city and period, regardless of store, hour or group filters, to preserve meaningful denominators.
 - D23 — Use single weeks and full study phases. For single-week selections change the trend to hour bands. Keep the empty 04–06 band with zero counts and undefined averages.
+
+## Stage 6 · 27 December 2026
+
+- D24 — Put the one-page CFO memo first and embed the exact queries alongside all 12 results. Share the full report as the submission link.
+- D25 — Use the deployed screenshots for evidence. Distinguish automated verification from user review and distinguish the pricing experiment from the untested impact of closing night delivery.
+
+## Stage 7A · 27 December 2026
+
+Compare fixed groups over equal eight-week windows using individual changes. Separate voluntary night adoption from randomized fee assignment. No daytime revenue uplift assumed.
+
+## Stage 7B · 27 December 2026
+
+Chose last-week demand over two rolling averages and a trend by minimum rolling MAE. Kept fee mix constant and recalculated the four-week threshold from unrounded unit contribution.
+
+## Stage 7C · 27 December 2026
+
+Chose a local rules-based chat interface with aggregate lookups for supported filters, scoped follow-ups, audited study summaries and transparent volume scenarios. No API key or external data transfer. The study summaries need updating if the data changes.
+
+## Submission review · 27 December 2026
+
+Chose a repository PDF over a separate document so reviewers can follow relative links from the README. Kept the deployed application unchanged to preserve the working chat.

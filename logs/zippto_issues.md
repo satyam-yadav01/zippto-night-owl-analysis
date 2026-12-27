@@ -58,3 +58,25 @@ For each new issue, record the stage, affected records, attempted fix, validatio
 - P21 — The Chromium launcher lacked its binary. Used a packaged Chromium executable and verified both the standalone file and the local Streamlit server with Playwright.
 - P22 — Repeat buyers can appear in more than one store or week. Recomputed distinct buyer frequencies within every scope and verified 7,687 of 8,968 post-launch night buyers repeated.
 - P23 — No store assignment exists. The experiment panel identifies its city-wide scope and retains zero-order users. Public hosting awaits Stage 8. No new user corrections.
+
+## Stage 6 · 27 December 2026
+
+- P24 — Public rules initially suggested 26 December. The candidate portal screenshots confirmed 27 December at 11:59 PM IST. Use the portal deadline.
+- P25 — Independent retrieval of the hosted app failed. User-provided incognito screenshots showed matching headline figures. Local UI checks passed earlier. Final public interaction check remains pending.
+- P26 — The initial PDF layout ran past the content area on page 4. Reduced table spacing, rendered all pages and checked the final text. P01 remains open.
+
+## Stage 7A · 27 December 2026
+
+Restricting the sample to buyers can distort daytime averages. Retained zero counts and checked the active-only alternative. Both estimates show little difference.
+
+## Stage 7B · 27 December 2026
+
+Eight observed weeks allow only one four-week holdout after four training weeks. Reported overlapping errors separately from the full holdout. No claim of independent future accuracy.
+
+## Stage 7C · 27 December 2026
+
+The first browser preview sorted loss amounts backwards. Corrected the comparator and tested Gurugram for total loss and Hyderabad for loss per order. A later date guard matched margin as March. Replaced prefix matching with whole month names.
+
+## Submission review · 27 December 2026
+
+The hosted Ollie initially showed local mode only. After guidance on Cloud secrets, Satyam confirmed it worked. The exact configuration change was not independently observed.
