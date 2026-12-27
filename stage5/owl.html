@@ -1,0 +1,46 @@
+<style>
+#ask{background:#c1f5df;color:#153b3c;border:none}header section>div{display:flex;gap:8px}
+#owl{max-width:1240px;margin:auto;padding:22px 3%;font-family:"Segoe UI",Arial,sans-serif}
+#owl *{box-sizing:border-box}#owl button{font-size:13px}#owl .shell{display:grid;grid-template-columns:244px 1fr;gap:24px}
+#owl aside{background:#172141;border-radius:18px;padding:20px 15px;color:white;min-width:0}
+#owl aside button{display:block;width:100%;color:#e6eaff;background:none;border:none;text-align:left;font-weight:500;padding:10px;line-height:1.45}
+#owl aside button:hover{background:#303e69}#owl aside .eyebrow{color:#acb9e1;margin:22px 10px 6px}
+#owl aside #new{background:#35436c;text-align:center;font-weight:bold}
+.eyebrow{text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#6653c6}
+#owl .desk{min-width:0}#owl .top{display:flex;gap:9px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+#owl .scope{background:#ece8ff;color:#4e4098;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:600}
+#owl .hero{text-align:center;padding:24px 8px 18px;background:radial-gradient(ellipse at 50% 36%,#e3e2ff,transparent 64%)}
+#owl h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.3px;margin:3px 0}#owl p{color:#566580;margin:5px 0 10px;line-height:1.6}
+#owl .ideas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:auto}
+#owl .ideas button{text-align:left;border-radius:14px;padding:16px;font-size:15px;line-height:1.45}
+#owl .ideas span{display:block;margin-bottom:6px}
+#owl form{display:flex;padding:8px;background:white;border-radius:16px;box-shadow:0 5px 20px #1323550d;border:1px solid #b5bfe0;align-items:center}
+#owl form:focus-within{outline:2px solid #8070dd}#owl input{flex:1;min-width:0;padding:10px;border:0;outline:none;font-size:16px;color:#142444;background:white}
+#owl form button{background:#5847c8;color:white;border:none;padding:12px 20px;border-radius:10px}
+#owl .chat{height:clamp(440px,60vh,545px);overflow:auto;scrollbar-width:thin;padding-right:6px;scroll-behavior:smooth}
+#owl .composer{margin-top:14px}#owl .note{font-size:12px;color:#566580;text-align:center;margin-top:9px}
+#owl .question{width:fit-content;max-width:90%;margin:10px 0 13px auto;border-radius:16px 16px 3px 16px;padding:11px 16px;background:#5143ba;color:white;overflow-wrap:anywhere}
+#owl article{background:white;padding:20px;border:1px solid #dae2ee;border-radius:3px 17px 17px 17px;margin:0 0 18px}
+#owl h3{font-size:22px;letter-spacing:-.5px;line-height:1.3;margin:9px 0}
+#owl .rail{height:11px;border-radius:5px;background:#eef1f9;overflow:hidden}
+#owl .rail b{display:block;height:100%;border-radius:5px}
+#owl .line{display:grid;grid-template-columns:24% 1fr 24%;align-items:center;gap:10px;font-size:13px;margin:9px 0}
+#owl .line strong{text-align:right}#owl .bars{max-height:245px;overflow:auto;padding:6px 5px}
+#owl details{border-top:1px solid #e2e6f3;padding-top:12px;margin:12px 0;font-size:13px}
+#owl .actions{display:flex;flex-wrap:wrap;gap:6px}#owl .actions button{padding:7px 10px;color:#5242b2;font-size:12px}
+#owl .recent{max-height:180px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:780px){#owl .shell{display:flex;flex-direction:column;gap:12px}#owl aside{order:2}#owl .ideas{grid-template-columns:1fr 1fr}#owl .ideas button{padding:10px;font-size:13px}#owl .line{grid-template-columns:34% 1fr 33%;font-size:11px}#owl article{padding:12px}#owl .hero{padding:8px}#owl .hero svg{height:74px}#owl .chat{height:510px}header button{padding:8px}#owl form button{padding:10px}}
+</style>
+<div id="owl" hidden>
+<div class="shell"><aside><button id="new">＋ New conversation</button>
+<div class="eyebrow">Explore the study</div><div id="topics"></div>
+<div class="eyebrow">Recent questions</div><div class="recent" id="recent"></div>
+<div class="eyebrow">Tools</div><button id="saveChat">Save conversation</button><button id="sync">Use dashboard filters</button></aside>
+<div class="desk"><div class="top"><b>Ollie &nbsp; / &nbsp; Ask the data</b><span class="scope" id="scope"></span></div>
+<div class="chat" id="chat" role="log" aria-live="polite"></div>
+<div class="composer"><form id="askform"><input id="prompt" required maxlength="240" autocomplete="off" aria-label="Ask about Zippto" placeholder="Ask about orders, margins, cities or weeks…"><button>Ask</button></form>
+<div class="note">Local data assistant · No external AI service · Questions stay in this tab</div></div>
+</div></div></div>
+<template id="welcome"><div class="hero">
+<svg viewBox="0 0 220 120" width="200" role="img" aria-label="Ollie, a midnight blue owl"><circle cx="110" cy="57" r="54" fill="#d0caff"/><path d="M55 18Q64 101 28 77Q59 105 70 60" fill="#7564da"/><path d="M61 12L91 26Q110 19 129 26L159 12 153 68Q150 111 110 111Q70 111 67 68Z" fill="#182549"/><path d="M81 81Q110 63 139 81Q131 108 110 108Q89 108 81 81" fill="#998cfa"/><g fill="#fff"><circle cx="90" cy="54" r="21"/><circle cx="130" cy="54" r="21"/></g><g fill="#162443"><circle cx="94" cy="55" r="11"/><circle cx="126" cy="55" r="11"/></g><g fill="#fff"><circle cx="98" cy="51" r="4"/><circle cx="130" cy="51" r="4"/></g><path fill="#ffbc5c" d="M102 69h16l-8 11zM178 24l4 9 9 4-9 3-4 10-3-10-10-3 10-4zM35 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M97 93l9-6 8 5 10-8" stroke="#fff" stroke-width="3" fill="none"/></svg>
+<h1>What happens after midnight?</h1><p>Explore 16 weeks of Zippto orders. Ask a question, then try “What about Mumbai?”</p></div><div class="ideas" id="ideas"></div></template>

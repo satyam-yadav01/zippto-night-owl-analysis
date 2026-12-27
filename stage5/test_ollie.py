@@ -1,0 +1,61 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+with sync_playwright() as pw:
+    b=pw.chromium.launch(**({'executable_path':sys.argv[1]} if len(sys.argv)>1 else {}))
+    p=b.new_page(viewport={'width':1380,'height':1200})
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.set_default_timeout(8000)
+    for url in [Path('Zippto_Dashboard.html').resolve().as_uri(),'http://127.0.0.1:8501']:
+        p.goto(url)
+        f=p if url.startswith('file:') else p.frame_locator('iframe[title="st.iframe"]')
+        try:f.locator('#cards strong').first.wait_for()
+        except Exception:
+            print(errors,p.locator('body').inner_text()[:500],p.locator('iframe').evaluate_all('(arr)=>arr.map(x=>x.title)'))
+            raise
+        f.locator('#ask').click()
+        def ask(q,expect):
+            box=f.locator('#prompt')
+            box.fill(q)
+            box.press('Enter')
+            r=f.locator('article').last.inner_text()
+            assert expect in r,(q,expect,r[:300])
+        ask('Which city loses the most?','Gurugram −₹2,65,379.95')
+        ask('Which city has the worst margin per order?','Hyderabad −₹52.14')
+        ask('How many night orders in Bengaluru?','10,070')
+        ask('What about Mumbai?','8,973')
+        ask('What about Gurgaon?','5,239')
+        ask('Overall night orders W9','3,946')
+        ask('Since launch repeat rate','85.72%')
+        ask('Compare day vs night AOV','₹575.30')
+        ask('Did free delivery work?','14.855%')
+        ask('Week 9 lift','36.573%')
+        ask('Week 16 lift','−0.029%' .replace('−','-'))
+        ask('Forecast the next 4 weeks','14,152')
+        ask('Do night buyers order more during the day?','3.439')
+        ask('How was the data cleaned?','316,981')
+        f.locator('#new').click()
+        ask('What if orders grow by 20%?','35,212')
+        ask('How many orders to break even?','42,308')
+        ask('Break even in Bengaluru','10,431')
+        ask('Overall night share','16.89%')
+        ask('What should we do?', 'Keep the ₹25')
+        ask('Night margin after refunds','24.36')
+        ask('How many orders in Kochi?', 'Select Bengaluru')
+        ask('What if we increase the fee?', 'scenario tool')
+        ask('Which product sells best?', 'specific question')
+        ask('<script>alert(1)</script>','specific question')
+        ask('Night orders W3','No deliveries')
+        ask('Night orders in Mumbai since launch','8,973')
+        with p.expect_download() as save:f.locator('#saveChat').click()
+        assert '8,973' in save.value.path().read_text()
+        f.locator('article').last.locator('button').first.click()
+        assert f.locator('#cards strong').first.inner_text()=='8,973'
+        p.set_viewport_size({'width':390,'height':844})
+        f.locator('#ask').click()
+        assert f.locator('body').evaluate('e=>e.scrollWidth<=innerWidth')
+        p.set_viewport_size({'width':1380,'height':1200})
+        assert not errors,errors
+        print('PASS',url)
+    b.close()
