@@ -2,7 +2,7 @@
 
 Satyam Yadav · India AI Open 2026 · Round 2 · Data Analyst
 
-[Live dashboard and Ollie](https://zippto-night-owl-satyam.streamlit.app/) · [Report and one-page CFO memo](report/Zippto_Report.pdf) · [12 answers with SQL](stage2/answers.csv)
+[Live dashboard and Ollie](https://zippto-night-owl-satyam.streamlit.app/) · [Report and one-page CFO memo](reports/Zippto_Report.pdf) · [12 answers with SQL](stage2/answers.csv)
 
 ## Should Zippto expand overnight delivery?
 
